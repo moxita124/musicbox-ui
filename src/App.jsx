@@ -2,14 +2,12 @@ import React, { useState, useEffect } from 'react';
 import Library from './pages/Library.jsx';
 import AddPlaylistForm from './components/AddPlaylistForm.jsx';
 import PlaylistList from './components/PlaylistList.jsx'; 
-import { getPlaylists } from './services/api.js'; 
+import { getPlaylists } from './services/api.js';
 import './App.css';
 
 function App() {
   
-  
   const [playlists, setPlaylists] = useState([]);
-  
   
   const fetchPlaylists = async () => {
     try {
@@ -20,21 +18,22 @@ function App() {
     }
   };
 
-  
   useEffect(() => {
     fetchPlaylists();
-  }, []); 
+  }, []);
 
   return (
-    <div className="App">
+    <div className="app-container">
       
-      {}
-      <AddPlaylistForm onPlaylistCreated={fetchPlaylists} />
+      <div className="sidebar">
+        <PlaylistList playlists={playlists} onPlaylistUpdated={fetchPlaylists} /> 
+      </div>
       
-      {}
-      <PlaylistList playlists={playlists} /> 
-      
-      <Library />
+      <div className="main-content">
+        <AddPlaylistForm onPlaylistCreated={fetchPlaylists} />
+        <Library playlists={playlists} />
+      </div>
+
     </div>
   );
 }

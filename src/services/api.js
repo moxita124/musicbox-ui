@@ -18,3 +18,7 @@ export const createPlaylist = (name) => {
 export const getPlaylists = () => {
   return apiClient.get('/playlists');
 };
+
+export const addSongToPlaylist = (playlistId, songId) => {
+  return apiClient.post(`/playlists/${playlistId}/songs/${songId}`);
+};
