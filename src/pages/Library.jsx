@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { getSongs } from '../service/api.js';
+import { getSongs } from '../services/api.js';
 
 function Library() {
   
