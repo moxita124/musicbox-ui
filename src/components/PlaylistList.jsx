@@ -1,23 +1,24 @@
-import React from 'react';
-
-function PlaylistList({ playlists }) {
-
+function PlaylistList({ playlists, activePlaylistId, onSelectPlaylist }) {
   if (playlists.length === 0) {
     return (
-      <div className="playlist-container">
-        <h2>Tus Playlists</h2>
-        <p>Aún no has creado ninguna playlist.</p>
+      <div className="playlist-sidebar-section">
+        <h2 className="sidebar-section-title">Playlists</h2>
+        <p className="no-playlists-msg">Aún no has creado ninguna playlist.</p>
       </div>
     );
   }
 
   return (
-    <div className="playlist-container">
-      <h2>Tus Playlists</h2>
-      <ul className="playlist-list">
+    <div className="playlist-sidebar-section">
+      <h2 className="sidebar-section-title">Playlists</h2>
+      <ul className="playlist-sidebar-list">
         {playlists.map(playlist => (
-          <li key={playlist.id} className="song-item"> 
-            <div className="song-title">{playlist.name}</div>
+          <li 
+            key={playlist.id} 
+            className={`playlist-sidebar-item ${activePlaylistId === playlist.id ? 'active-item' : ''}`}
+            onClick={() => onSelectPlaylist(playlist.id)}
+          > 
+            <div className="playlist-sidebar-name">{playlist.name}</div>
           </li>
         ))}
       </ul>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { createPlaylist } from '../services/api.js';
 
 function AddPlaylistForm({ onPlaylistCreated }) {
@@ -7,10 +7,11 @@ function AddPlaylistForm({ onPlaylistCreated }) {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    if (!name) return;
+    const trimmedName = name.trim();
+    if (!trimmedName) return;
 
     try {
-      const response = await createPlaylist(name);
+      const response = await createPlaylist(trimmedName);
       setName('');
       setMessage(`¡Lista "${response.data.name}" creada!`);
 
@@ -26,18 +27,29 @@ function AddPlaylistForm({ onPlaylistCreated }) {
   };
 
   return (
-  <div className="add-playlist-form">
+    <div className="add-playlist-form">
       <h2>Crear Nueva Playlist</h2>
       <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          placeholder="Nombre de la playlist"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        />
+        <div className="form-group">
+          <label htmlFor="playlist-name-input" className="add-playlist-form-label">Nombre de la playlist</label>
+          <input
+            id="playlist-name-input"
+            type="text"
+            placeholder="Nombre de la playlist"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+          />
+        </div>
         <button type="submit">Crear</button>
       </form>
-      {message && <div className="form-message">{message}</div>}
+      {message && (
+        <div 
+          className={message.includes('Error') ? 'alert-card error-alert' : 'form-message'} 
+          role="alert"
+        >
+          {message}
+        </div>
+      )}
     </div>
   );
 }
